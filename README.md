@@ -36,20 +36,21 @@ No external game engine is used.
 
 ## Controls
 
-| Key         | Action      |
-| ----------- | ----------- |
-| W A S D     | Move        |
-| Space       | Jump        |
-| Shift       | Sneak       |
-| Left Click  | Break Block |
-| Right Click | Place Block |
-| Mouse       | Look Around |
+| Key         | Action            |
+| ----------- | ----------------- |
+| W A S D     | Move              |
+| Space       | Jump              |
+| Shift       | Sneak             |
+| Left Click  | Break Block       |
+| Right Click | Place Block       |
+| Mouse       | Look Around       |
+| F2          | Take a Screenshot |
 
 ---
 
 ## Screenshots
 
-*Add screenshots here.*
+![Gameplay](screenshots/Y-07-15_22-29-49.png)
 
 ---
 

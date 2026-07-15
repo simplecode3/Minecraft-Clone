@@ -1,5 +1,7 @@
 import pygame
 import time
+import os
+import datetime
 from pygame.locals import *
 from OpenGL.GL import *
 from OpenGL.GLU import *
@@ -51,6 +53,7 @@ class App:
         self.clock = pygame.time.Clock()
 
         self.blocks = Blocks()
+        self.take_shot = False
         core.globals.blocks = self.blocks
 
         self.level = Level(self.blocks.blocks)
@@ -194,7 +197,7 @@ class App:
 
                 elif event.button == 3:
                     self.player.mouse_event(1, slot)
-
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_F2: self.take_shot = True
     # ---------------------------------------------------------
     # Tick
     # ---------------------------------------------------------
@@ -214,6 +217,39 @@ class App:
             self.level.random_tick()
 
             self.accumulator -= self.tick_time
+
+    # ---------------------------------------------------------
+    # Helper Functions
+    # ---------------------------------------------------------
+
+    def take_screenshot(self):
+        width, height = pygame.display.get_window_size()
+
+        # Read pixels from the OpenGL framebuffer
+        pixels = glReadPixels(
+            0, 0,
+            width, height,
+            GL_RGB,
+            GL_UNSIGNED_BYTE
+        )
+
+        # Create pygame surface
+        surface = pygame.image.fromstring(pixels, (width, height), "RGB")
+
+        # OpenGL is upside-down
+        surface = pygame.transform.flip(surface, False, True)
+
+        # Create screenshots folder
+        os.makedirs("screenshots", exist_ok=True)
+
+        filename = datetime.datetime.now().strftime(
+            "Y-%m-%d_%H-%M-%S.png"
+        )
+        if os.path.isdir(SCREENSHOT_DIR): filename = os.path.join(SCREENSHOT_DIR, filename)
+
+        pygame.image.save(surface, filename)
+
+        print("Saved:", filename)
 
     # ---------------------------------------------------------
     # Update
@@ -259,6 +295,10 @@ class App:
             h,
             self.player.look_at
         )
+
+        if self.take_shot:
+            self.take_screenshot()
+            self.take_shot = False
 
         pygame.display.flip()
 
