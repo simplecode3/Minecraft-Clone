@@ -69,6 +69,7 @@ class Player:
 
         return False
     def move(self, dx = None, dy = None, dz = None):
+        if not core.globals.RUNNING: core.globals.RUNNING = True
         if dx != None:
             self.position[0] += dx
             if self.collides() and not BLINK:
@@ -90,7 +91,8 @@ class Player:
                 else: self.skipTime = False
     def update(self, dt):
         global PLAYER_REACH
-        if self.position != core.globals.PLAYER_POS: self.position = core.globals.PLAYER_POS
+        if self.position != core.globals.PLAYER_POS:
+            self.position = core.globals.PLAYER_POS.copy()
         if self.yaw != core.globals.PLAYER_YAW: self.yaw = core.globals.PLAYER_YAW
         if self.pitch != core.globals.PLAYER_PITCH: self.pitch = core.globals.PLAYER_PITCH
 
@@ -215,8 +217,8 @@ class Player:
         core.globals.PLAYER_FACE = self.look_at[1]
         self.bePos = (int(self.position[0]), int(self.position[1]), int(self.position[2]))
 
-        if keys[pygame.K_r]:
-            core.globals.PLAYER_POS = START_POSITION
+        if keys[pygame.K_r]: 
+            core.globals.PLAYER_POS = START_POSITION.copy()
 
 
 

@@ -12,6 +12,7 @@ from core.level import *
 from core.settings import *
 from core.particle import *
 from core.gui import *
+import core.terrain
 
 import core.globals
 
@@ -33,6 +34,7 @@ class App:
 
     def init(self):
         pygame.init()
+        pygame.display.set_caption("MINECRAFT: PYTHON EDITION")
         pygame.mixer.init()
 
         pygame.mixer.music.load(BACKGROUND_MUSIC)
@@ -46,6 +48,9 @@ class App:
             DOUBLEBUF | OPENGL | pygame.RESIZABLE,
             vsync=VSYNC
         )
+
+        icon = pygame.image.load(ICON_DIR)
+        pygame.display.set_icon(icon)
 
         glEnable(GL_DEPTH_TEST)
         glEnable(GL_TEXTURE_2D)
@@ -80,34 +85,7 @@ class App:
         if self.level.loadWorld():
             return
 
-        tile = 2
-        bottom_tile = 1
-
-        level_size = 64
-        level_height = 32
-
-        half = level_size // 2
-
-        for x in range(-half, half):
-            for z in range(-half, half):
-                self.level.set_block(
-                    x,
-                    level_height,
-                    z,
-                    tile,
-                    True
-                )
-
-        for x in range(-half, half):
-            for z in range(-half, half):
-                for y in range(level_height):
-                    self.level.set_block(
-                        x,
-                        y,
-                        z,
-                        bottom_tile,
-                        True
-                    )
+        core.terrain.generate(self.level)
 
     # ---------------------------------------------------------
     # Window
@@ -275,10 +253,6 @@ class App:
         fps = int(self.clock.get_fps())
         core.globals.fps = fps
 
-        pygame.display.set_caption(
-            f"CAVE GAME: PYTHON EDITION (FPS: {fps})"
-        )
-
         glLoadIdentity()
 
         self.player.apply()
@@ -287,8 +261,7 @@ class App:
 
         self.render.update(self.player.position)
 
-        for particle in core.globals.particles:
-            particle.render()
+        render_particles(core.globals.particles)
 
         self.gui.update(
             w,
@@ -308,8 +281,8 @@ class App:
 
     def quit(self):
 
-        if not self.level.saveWorld():
-            print("Failed save world")
+        # if not self.level.saveWorld():
+        #     print("Failed save world")
 
         self.running = False
 

@@ -1,3 +1,7 @@
 /saves/level.ls
 /core/__pycache__
 /__pycache__
+/build
+/dist
+/Engine.spec
+/core/test.py

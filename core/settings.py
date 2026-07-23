@@ -1,18 +1,18 @@
 # Player Settings
-FPS = 1000
+FPS = 60
 INVERT_MOUSE = False
 PLAYER_REACH = 5
 CLEAR_SCREEN = False
 OUTLINED_BLOCK = True
 CROSSHAIR_SIZE = 16
 CROSSHAIR_WIDTH = 3
-START_POSITION = [0, 50, 0]
+START_POSITION = [0, 70, 0]
 START_YAW = 0.0
 START_PITCH = 0.0
 FOG = True
-VSYNC = False
-CAN_FLY = False
-BLINK = False
+VSYNC = True
+CAN_FLY = True
+BLINK = True
 GUI_SCALE = 3
 RANDOM_TICK_SPEED = 3
 TPS = 20
@@ -21,6 +21,7 @@ STARTUP_DISPLAY = (900, 600)
 PLAYER_MOVE_SPEED = 5
 MOUSE_SENS = 0.15 * 4
 SCREENSHOT_DIR = "screenshots"
+ICON_DIR = "assets/icon.png"
 
 # Render Settings
 RENDER_DISTANCE = 4
@@ -29,6 +30,11 @@ CHUNK_SIZE = 16
 CHUNK_HEIGHT = CHUNK_SIZE
 WORLD_HEIGHT = 64 * 2
 SUMULATION_DISTANCE = 2
+REBUILD_DEBOUNCE = 0.06  # seconds a chunk must stay dirty before remeshing
+
+# Particle Settings
+PARTICLES_PER_BREAK = 8   # was 32 - each particle costs ~20 GL calls/frame
+MAX_PARTICLES = 400       # hard cap so mass-breaking blocks can't tank FPS
 
 
 # Sounds Settings
