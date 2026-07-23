@@ -20,6 +20,7 @@ FULL_SCREEN = False
 STARTUP_DISPLAY = (900, 600)
 PLAYER_MOVE_SPEED = 5
 MOUSE_SENS = 0.15 * 4
+GRAVITY = 26.0 
 SCREENSHOT_DIR = "screenshots"
 ICON_DIR = "assets/icon.png"
 
@@ -57,3 +58,7 @@ ASSETS_DIR = "assets/"
 # Save Settings
 SAVE_DIR = "saves"
 LEVEL_SAVE_SPLIT = b'\123\123\123'
+
+# World Settings
+LEVEL_SIZE = 128
+LEVEL_HEIGHT = 64

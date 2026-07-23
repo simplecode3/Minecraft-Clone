@@ -16,7 +16,7 @@ class Player:
         self.height = 1.8
         self.eye_height = 1.62
         self.velocity_y = 0.0
-        self.gravity = 26.0          # ≈ 32 blocks/
+        self.gravity = GRAVITY
         self.skipTime = False
         self.gblocks = core.globals.blocks
         self.jump_velocity = 8.4

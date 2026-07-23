@@ -1,6 +1,6 @@
 # Minecraft Clone
 
-A custom **voxel engine** written entirely in **Python** using **Pygame** and **PyOpenGL**.
+A custom **voxel engine** written entirely in **Python** using **OpenGL**.
 
 This project recreates the core systems behind Minecraft while serving as a learning project for graphics programming, OpenGL, and voxel engine development.
 
@@ -21,6 +21,7 @@ This project recreates the core systems behind Minecraft while serving as a lear
 * Particle effects
 * First-person camera
 * Modular engine architecture
+* Smooth Terrain Generation
 
 ---
 
@@ -29,6 +30,9 @@ This project recreates the core systems behind Minecraft while serving as a lear
 * Python 3
 * Pygame
 * PyOpenGL
+* numpy
+* perlin-noise
+* scipy
 
 No external game engine is used.
 
@@ -40,7 +44,6 @@ No external game engine is used.
 | ----------- | ----------------- |
 | W A S D     | Move              |
 | Space       | Jump              |
-| Shift       | Sneak             |
 | Left Click  | Break Block       |
 | Right Click | Place Block       |
 | Mouse       | Look Around       |
@@ -51,14 +54,15 @@ No external game engine is used.
 ## Screenshots
 
 ![Gameplay](screenshots/Y-07-15_22-29-49.png)
+![Caves](screenshots/Y-07-23_13-33-01.png)
 
 ---
 
 ## Author
 
-Made by **SimpleCode**
+Made by **[SimpleCode](https://simplecode.rf.gd)**
 
-**TikTok:** @simplecode
+**TikTok:** [@simplecode](https://tiktok.com/@simplecode)
 
 ---
 

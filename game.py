@@ -56,6 +56,7 @@ class App:
         glEnable(GL_TEXTURE_2D)
 
         self.clock = pygame.time.Clock()
+        self.seed = random.randint(-999999999999, 999999999999)
 
         self.blocks = Blocks()
         self.take_shot = False
@@ -85,7 +86,7 @@ class App:
         if self.level.loadWorld():
             return
 
-        core.terrain.generate(self.level)
+        core.terrain.generate(self.level, level_height = LEVEL_HEIGHT, level_size = LEVEL_SIZE, seed = self.seed)
 
     # ---------------------------------------------------------
     # Window
